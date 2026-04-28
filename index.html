@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Lourenço Ferreira — Photography & Film. Gallery, categories and booking. Based in Beja, Portugal."/>
+  <meta name="keywords" content="photography, film, video, portfolio, gallery, booking, Lourenço Ferreira, Beja, Portugal"/>
+  <meta name="author" content="Lourenço Ferreira"/>
+  <meta property="og:title" content="Lourenço Ferreira | Photography & Film"/>
+  <meta property="og:description" content="Photography & Film gallery. Book a session. Beja, Portugal."/>
+  <meta property="og:type" content="website"/>
+  <title>Lourenço Ferreira | Photography & Film</title>
+
+  <!-- Google Analytics — substitui G-XXXXXXXXXX pelo teu ID real -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ─── BASE ─────────────────────────────── */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --bg:#0e0e0e;
+      --bg2:#161616;
+      --bg3:#1f1f1f;
+      --text:#f0ede8;
+      --muted:#7a7772;
+      --border:rgba(240,237,232,0.08);
+      --accent:#e8d5a3;
+      --white:#ffffff;
+      --fh:'Bebas Neue',sans-serif;
+      --fb:'Inter',sans-serif;
+    }
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:var(--fb);font-weight:300;font-size:15px;line-height:1.7;overflow-x:hidden;}
+
+    /* ─── NAV ──────────────────────────────── */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:200;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:1.5rem 3rem;
+      transition:background .4s,padding .4s;
+    }
+    nav.stuck{
+      background:rgba(14,14,14,.97);
+      border-bottom:1px solid var(--border);
+      padding:1rem 3rem;
+    }
+    .logo{
+      font-family:var(--fh);
+      font-size:1.5rem;
+      letter-spacing:.08em;
+      color:var(--white);
+      text-decoration:none;
+    }
+    .nav-center{
+      display:flex;gap:2.5rem;list-style:none;
+      position:absolute;left:50%;transform:translateX(-50%);
+    }
+    .nav-center a{
+      color:rgba(240,237,232,.5);
+      text-decoration:none;
+      font-size:.75rem;
+      font-weight:500;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      transition:color .2s;
+    }
+    .nav-center a:hover{color:var(--white);}
+    .nav-book{
+      font-size:.72rem;font-weight:500;letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--bg);
+      background:var(--white);
+      padding:.5rem 1.3rem;
+      border-radius:2px;
+      text-decoration:none;
+      transition:background .2s,color .2s;
+    }
+    .nav-book:hover{background:var(--accent);color:var(--bg);}
+
+    /* ─── HERO ─────────────────────────────── */
+    #hero{
+      position:relative;
+      height:100vh;
+      display:flex;
+      align-items:flex-end;
+      padding:0 3rem 4rem;
+      overflow:hidden;
+    }
+
+    /*
+    ════════════════════════════════════════════
+    FOTO DE CAPA DO HERO
+    Para adicionar:
+      1. Coloca a foto na mesma pasta
+      2. Descomenta a linha do background-image
+      3. Substitui "capa.jpg" pelo nome do teu ficheiro
+    ════════════════════════════════════════════
+    */
+    .hero-bg{
+      position:absolute;inset:0;
+      background:url('capa.jpg') center/cover no-repeat;
+    }
+    .hero-bg::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(14,14,14,1) 0%,rgba(14,14,14,.3) 50%,rgba(14,14,14,.1) 100%);
+    }
+
+    .hero-content{position:relative;z-index:2;width:100%;}
+    .hero-eyebrow{
+      font-size:.72rem;font-weight:500;letter-spacing:.18em;
+      text-transform:uppercase;color:var(--accent);
+      margin-bottom:1rem;
+      opacity:0;animation:up .8s .2s forwards;
+    }
+    .hero-title{
+      font-family:var(--fh);
+      font-size:clamp(5rem,12vw,11rem);
+      line-height:.92;
+      letter-spacing:.02em;
+      color:var(--white);
+      margin-bottom:2rem;
+      opacity:0;animation:up .9s .4s forwards;
+    }
+    .hero-meta{
+      display:flex;align-items:center;gap:2.5rem;
+      opacity:0;animation:up .8s .65s forwards;
+    }
+    .hero-loc{
+      font-size:.75rem;font-weight:500;letter-spacing:.1em;
+      text-transform:uppercase;color:var(--muted);
+    }
+    .hero-scroll{
+      display:flex;align-items:center;gap:.6rem;
+      font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);text-decoration:none;transition:color .2s;
+    }
+    .hero-scroll:hover{color:var(--accent);}
+    .hero-scroll-line{
+      width:36px;height:1px;
+      background:var(--muted);
+      transition:width .3s;
+    }
+    .hero-scroll:hover .hero-scroll-line{width:56px;background:var(--accent);}
+
+    @keyframes up{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+    /* ─── SECTION SHELL ─────────────────────── */
+    .s{padding:6rem 3rem;max-width:1300px;margin:0 auto;}
+    .s-label{
+      font-size:.68rem;font-weight:500;letter-spacing:.18em;
+      text-transform:uppercase;color:var(--accent);
+      margin-bottom:.7rem;
+    }
+    .s-title{
+      font-family:var(--fh);
+      font-size:clamp(2.5rem,5vw,4.5rem);
+      letter-spacing:.02em;line-height:1;
+      margin-bottom:.8rem;color:var(--white);
+    }
+    .s-sub{color:var(--muted);max-width:480px;font-size:.88rem;line-height:1.85;margin-bottom:3rem;}
+    .full-divider{border:none;border-top:1px solid var(--border);}
+
+    /* ─── PHOTO CATEGORIES ──────────────────── */
+    /*
+    ════════════════════════════════════════════
+    CATEGORIAS DE FOTOGRAFIA
+    Cada .cat-card tem:
+      data-src="capa-da-categoria.jpg" → imagem de fundo
+      .cat-name → nome da categoria
+      .cat-count → número de fotos
+
+    Para adicionar a imagem de fundo:
+      1. Coloca o ficheiro na mesma pasta
+      2. O JavaScript abaixo carrega automaticamente
+    ════════════════════════════════════════════
+    */
+    .cat-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1px;
+      background:var(--border);
+    }
+    @media(max-width:900px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:560px){.cat-grid{grid-template-columns:1fr;}}
+
+    .cat-card{
+      position:relative;
+      aspect-ratio:4/5;
+      overflow:hidden;
+      background:var(--bg3);
+      cursor:pointer;
+      text-decoration:none;
+      display:block;
+    }
+    .cat-card img{
+      width:100%;height:100%;
+      object-fit:cover;display:block;
+      transition:transform .7s cubic-bezier(.25,.46,.45,.94);
+      filter:brightness(.55);
+    }
+    .cat-card:hover img{transform:scale(1.06);filter:brightness(.4);}
+    .cat-ph{
+      width:100%;height:100%;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:.6rem;color:var(--muted);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+    }
+    .cat-ph svg{opacity:.25;}
+    .cat-info{
+      position:absolute;bottom:0;left:0;right:0;
+      padding:1.5rem 1.8rem;
+      background:linear-gradient(to top,rgba(14,14,14,.9) 0%,transparent 100%);
+      transition:padding .3s;
+    }
+    .cat-card:hover .cat-info{padding-bottom:2rem;}
+    .cat-name{
+      font-family:var(--fh);
+      font-size:2rem;letter-spacing:.04em;
+      color:var(--white);display:block;margin-bottom:.2rem;
+    }
+    .cat-count{
+      font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+      color:rgba(240,237,232,.5);
+    }
+    .cat-arrow{
+      position:absolute;top:1.2rem;right:1.2rem;
+      width:36px;height:36px;border-radius:50%;
+      background:rgba(255,255,255,.1);
+      display:flex;align-items:center;justify-content:center;
+      opacity:0;transition:opacity .3s;
+      color:var(--white);font-size:.9rem;
+    }
+    .cat-card:hover .cat-arrow{opacity:1;}
+
+    /* ─── PHOTO GALLERY (masonry) ───────────── */
+    /*
+    ════════════════════════════════════════════
+    GALERIA DE FOTOS
+    data-src="nome-da-foto.jpg" → a tua foto
+    data-caption="Legenda"      → texto no hover
+    data-tag="Categoria"        → ex: Landscape
+
+    Coloca os ficheiros na mesma pasta.
+    As imagens carregam automaticamente.
+    ════════════════════════════════════════════
+    */
+    .masonry{columns:3;column-gap:6px;}
+    @media(max-width:800px){.masonry{columns:2;}}
+    @media(max-width:480px){.masonry{columns:1;}}
+
+    .photo{
+      break-inside:avoid;margin-bottom:6px;
+      position:relative;overflow:hidden;
+      background:var(--bg3);cursor:pointer;
+    }
+    .photo img{width:100%;display:block;transition:transform .5s cubic-bezier(.25,.46,.45,.94);}
+    .photo:hover img{transform:scale(1.04);}
+    .ph-box{
+      width:100%;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;
+      gap:.5rem;color:var(--muted);
+      font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+    }
+    .ph-box svg{opacity:.25;}
+    .photo .pov{
+      position:absolute;inset:0;
+      background:rgba(14,14,14,.55);
+      opacity:0;transition:opacity .3s;
+      display:flex;flex-direction:column;
+      justify-content:flex-end;padding:1rem;
+    }
+    .photo:hover .pov{opacity:1;}
+    .pcap{color:var(--white);font-size:.75rem;font-weight:500;}
+    .ptag{color:var(--accent);font-size:.65rem;letter-spacing:.08em;margin-top:.15rem;}
+
+    /* ─── VIDEO SECTION ─────────────────────── */
+    /*
+    ════════════════════════════════════════════
+    VÍDEOS — como adicionar:
+
+    YouTube:
+      1. Vai ao vídeo → copia o ID (depois de ?v=)
+      2. Substitui ID-DO-VIDEO no src do iframe
+      3. Remove os <!-- --> do iframe
+
+    Ficheiro local (.mp4):
+      Descomenta a tag <video> e muda o src
+    ════════════════════════════════════════════
+    */
+    .video-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+    @media(max-width:700px){.video-grid{grid-template-columns:1fr;}}
+
+    .vcard{position:relative;background:var(--bg3);overflow:hidden;}
+    .vratio{position:relative;padding-bottom:56.25%;}
+    .vratio iframe,.vratio video{
+      position:absolute;top:0;left:0;
+      width:100%;height:100%;border:none;display:block;
+    }
+    .vph{
+      position:absolute;top:0;left:0;width:100%;height:100%;
+      display:flex;flex-direction:column;
+      align-items:center;justify-content:center;gap:1rem;
+      color:var(--muted);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+    }
+    .vplay{
+      width:56px;height:56px;
+      border:1px solid rgba(240,237,232,.2);
+      border-radius:50%;display:flex;align-items:center;justify-content:center;
+      transition:border-color .2s,background .2s;
+    }
+    .vcard:hover .vplay{border-color:var(--accent);background:rgba(232,213,163,.1);}
+    .vmeta{
+      position:absolute;bottom:0;left:0;right:0;
+      padding:1.2rem 1.5rem;
+      background:linear-gradient(to top,rgba(14,14,14,.95) 0%,transparent 100%);
+    }
+    .vcat{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.25rem;}
+    .vtitle{font-family:var(--fh);font-size:1.4rem;letter-spacing:.03em;color:var(--white);}
+
+    /* ─── ABOUT ─────────────────────────────── */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+    @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:3rem;}}
+    .about-visual{
+      position:relative;aspect-ratio:4/5;
+      background:var(--bg3);overflow:hidden;
+    }
+    .about-visual img{width:100%;height:100%;object-fit:cover;display:block;}
+    .about-visual .ph-box{height:100%;min-height:400px;}
+    .about-text .s-title{font-size:clamp(2rem,4vw,3.5rem);}
+    .about-body{color:var(--muted);line-height:1.9;font-size:.9rem;}
+    .about-body p+p{margin-top:1rem;}
+    .about-body em{color:var(--text);font-style:italic;}
+    .about-link{
+      display:inline-flex;align-items:center;gap:.6rem;margin-top:2rem;
+      font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--white);text-decoration:none;
+      border-bottom:1px solid rgba(240,237,232,.2);
+      padding-bottom:3px;transition:border-color .2s,color .2s;
+    }
+    .about-link:hover{color:var(--accent);border-color:var(--accent);}
+
+    /* ─── BOOKING / SERVICES ─────────────────── */
+    .book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--border);}
+    .book-card{
+      background:var(--bg);
+      padding:2.5rem 2rem;
+      transition:background .25s;
+    }
+    .book-card:hover{background:var(--bg2);}
+    .book-icon{font-size:1.5rem;margin-bottom:1.2rem;}
+    .book-name{
+      font-family:var(--fh);font-size:1.6rem;
+      letter-spacing:.03em;color:var(--white);
+      margin-bottom:.6rem;
+    }
+    .book-desc{color:var(--muted);font-size:.85rem;line-height:1.8;margin-bottom:1.5rem;}
+    .book-price{
+      font-size:.72rem;font-weight:500;letter-spacing:.1em;
+      text-transform:uppercase;color:var(--accent);
+      margin-bottom:1.5rem;display:block;
+    }
+    .book-btn{
+      display:inline-block;
+      border:1px solid rgba(240,237,232,.2);
+      color:var(--text);padding:.6rem 1.4rem;
+      font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+      text-decoration:none;transition:border-color .2s,color .2s,background .2s;
+    }
+    .book-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+    /* ─── BOOKING FORM ───────────────────────── */
+    .booking-wrap{
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:0;background:var(--bg2);
+    }
+    @media(max-width:900px){.booking-wrap{grid-template-columns:1fr;}}
+    .book-info{padding:4rem 3rem;border-right:1px solid var(--border);}
+    @media(max-width:900px){.book-info{border-right:none;border-bottom:1px solid var(--border);padding:3rem 1.5rem;}}
+    .book-form-wrap{padding:4rem 3rem;}
+    @media(max-width:900px){.book-form-wrap{padding:3rem 1.5rem;}}
+    .info-detail{display:flex;align-items:baseline;gap:1rem;margin-bottom:.9rem;font-size:.85rem;color:var(--muted);}
+    .info-label{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);min-width:64px;}
+    .info-detail a{color:var(--muted);text-decoration:none;transition:color .2s;}
+    .info-detail a:hover{color:var(--text);}
+    .social-row{display:flex;gap:1.5rem;margin-top:2.5rem;flex-wrap:wrap;}
+    .soc{
+      font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--muted);text-decoration:none;
+      border-bottom:1px solid transparent;padding-bottom:2px;
+      transition:color .2s,border-color .2s;
+    }
+    .soc:hover{color:var(--accent);border-color:var(--accent);}
+    .form{display:flex;flex-direction:column;gap:1rem;}
+    .fg{display:flex;flex-direction:column;gap:.4rem;}
+    .fg label{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+    .fg input,.fg textarea,.fg select{
+      background:var(--bg3);border:1px solid var(--border);
+      padding:.85rem 1rem;color:var(--text);
+      font-family:var(--fb);font-size:.88rem;font-weight:300;
+      outline:none;transition:border-color .2s;resize:none;
+      border-radius:2px;appearance:none;
+    }
+    .fg input:focus,.fg textarea:focus,.fg select:focus{border-color:rgba(232,213,163,.4);}
+    .fg textarea{min-height:100px;}
+    .fg select option{background:var(--bg3);}
+    .frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    @media(max-width:500px){.frow{grid-template-columns:1fr;}}
+    .fsub{
+      background:var(--white);color:var(--bg);
+      border:none;padding:.9rem 2rem;
+      font-family:var(--fb);font-size:.78rem;font-weight:500;
+      letter-spacing:.1em;text-transform:uppercase;
+      cursor:pointer;border-radius:2px;
+      transition:background .2s;margin-top:.5rem;
+    }
+    .fsub:hover{background:var(--accent);}
+
+    /* ─── FAQ ────────────────────────────────── */
+    .faq-wrap{max-width:680px;}
+    .faq-item{border-bottom:1px solid var(--border);}
+    .faq-q{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:1.4rem 0;font-size:1rem;font-weight:400;
+      cursor:pointer;user-select:none;gap:1rem;color:var(--text);
+    }
+    .faq-ic{color:var(--accent);font-size:1.3rem;transition:transform .3s;flex-shrink:0;}
+    .faq-item.open .faq-ic{transform:rotate(45deg);}
+    .faq-a{
+      color:var(--muted);font-size:.86rem;line-height:1.85;
+      max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;
+    }
+    .faq-item.open .faq-a{max-height:300px;padding-bottom:1.2rem;}
+
+    /* ─── HTML SITEMAP ───────────────────────── */
+    .sitemap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2.5rem;}
+    .sm-col h4{font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
+    .sm-col ul{list-style:none;}
+    .sm-col li+li{margin-top:.5rem;}
+    .sm-col a{color:var(--muted);text-decoration:none;font-size:.82rem;transition:color .2s;}
+    .sm-col a:hover{color:var(--text);}
+
+    /* ─── PHOTO PANEL (Instagram style) ─────── */
+    #panel{
+      display:none;position:fixed;inset:0;z-index:1000;
+      background:rgba(0,0,0,.88);
+      align-items:center;justify-content:center;
+      padding:1.5rem;
+    }
+    #panel.on{display:flex;}
+    .panel-inner{
+      display:grid;
+      grid-template-columns:1fr 380px;
+      max-width:1100px;width:100%;
+      max-height:90vh;
+      background:var(--bg2);
+      border:1px solid var(--border);
+      overflow:hidden;
+    }
+    @media(max-width:800px){
+      .panel-inner{grid-template-columns:1fr;max-height:95vh;overflow-y:auto;}
+    }
+    .panel-img-wrap{
+      position:relative;
+      background:var(--bg);
+      display:flex;align-items:center;justify-content:center;
+      min-height:400px;
+      overflow:hidden;
+    }
+    .panel-img-wrap img{
+      width:100%;height:100%;
+      object-fit:contain;display:block;
+      max-height:90vh;
+    }
+    .panel-nav{
+      position:absolute;top:50%;transform:translateY(-50%);
+      display:flex;justify-content:space-between;
+      width:100%;padding:0 1rem;pointer-events:none;
+    }
+    .panel-arrow{
+      pointer-events:all;
+      width:40px;height:40px;
+      background:rgba(14,14,14,.7);
+      border:1px solid var(--border);
+      border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;font-size:1rem;color:var(--text);
+      transition:background .2s;
+      user-select:none;
+    }
+    .panel-arrow:hover{background:rgba(14,14,14,.95);}
+    .panel-info{
+      display:flex;flex-direction:column;
+      border-left:1px solid var(--border);
+      overflow-y:auto;
+    }
+    .panel-header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:1.2rem 1.4rem;
+      border-bottom:1px solid var(--border);
+      flex-shrink:0;
+    }
+    .panel-author{display:flex;align-items:center;gap:.8rem;}
+    .panel-avatar{
+      width:36px;height:36px;border-radius:50%;
+      background:var(--accent);
+      display:flex;align-items:center;justify-content:center;
+      font-family:var(--fh);font-size:.9rem;color:var(--bg);
+      flex-shrink:0;
+    }
+    .panel-name{font-size:.82rem;font-weight:500;color:var(--white);}
+    .panel-loc{font-size:.72rem;color:var(--muted);}
+    #panel-close{
+      background:none;border:none;color:var(--muted);
+      font-size:1.4rem;cursor:pointer;line-height:1;
+      transition:color .2s;padding:.2rem;
+    }
+    #panel-close:hover{color:var(--white);}
+    .panel-body{padding:1.4rem;flex:1;}
+    .panel-title{
+      font-family:var(--fh);
+      font-size:1.8rem;letter-spacing:.03em;
+      color:var(--white);line-height:1;
+      margin-bottom:.5rem;
+    }
+    .panel-date{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;}
+    .panel-story{color:var(--muted);font-size:.86rem;line-height:1.85;margin-bottom:1.4rem;}
+    .panel-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.4rem;}
+    .ptag-pill{
+      font-size:.7rem;color:var(--accent);
+      background:rgba(232,213,163,.08);
+      border:1px solid rgba(232,213,163,.15);
+      border-radius:100px;padding:.2rem .7rem;
+      letter-spacing:.04em;
+    }
+    .panel-meta{
+      border-top:1px solid var(--border);
+      padding-top:1rem;
+      display:flex;flex-direction:column;gap:.5rem;
+    }
+    .panel-meta-row{display:flex;gap:.6rem;font-size:.75rem;}
+    .panel-meta-label{color:var(--accent);min-width:70px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;}
+    .panel-meta-val{color:var(--muted);}
+    .panel-counter{
+      padding:.8rem 1.4rem;
+      border-top:1px solid var(--border);
+      font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);text-align:center;flex-shrink:0;
+    }
+
+    /* ─── FOOTER ─────────────────────────────── */
+    footer{
+      border-top:1px solid var(--border);
+      padding:2rem 3rem;
+      display:flex;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;gap:1rem;
+    }
+    .foot-logo{font-family:var(--fh);font-size:1.1rem;letter-spacing:.08em;color:var(--text);}
+    footer p{color:var(--muted);font-size:.75rem;}
+
+    /* ─── REVEAL ─────────────────────────────── */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+    .reveal.on{opacity:1;transform:translateY(0);}
+
+    /* ─── MOBILE ─────────────────────────────── */
+    @media(max-width:900px){
+      nav{padding:1.2rem 1.5rem;}
+      .nav-center{display:none;}
+      .s{padding:4rem 1.5rem;}
+      #hero{padding:0 1.5rem 3.5rem;}
+      footer{flex-direction:column;text-align:center;padding:1.5rem;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════ -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <a class="logo" href="#hero">LF</a>
+  <ul class="nav-center">
+    <li><a href="#photography">Photography</a></li>
+    <li><a href="#film">Film</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a class="nav-book" href="#booking">Book a session</a>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════ -->
+<section id="hero" aria-label="Hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Photography &amp; Film — Beja, Portugal</p>
+    <h1 class="hero-title">LOURENÇO<br>FERREIRA</h1>
+    <div class="hero-meta">
+      <span class="hero-loc">Est. 2022</span>
+      <a class="hero-scroll" href="#photography">
+        <span class="hero-scroll-line"></span>
+        Explore work
+      </a>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- ══ PHOTO CATEGORIES ══════════════════════ -->
+<section id="photography">
+  <div class="s">
+    <div class="s-label">Photography</div>
+    <h2 class="s-title reveal">Browse by category</h2>
+    <p class="s-sub reveal">Landscapes, portraits, street and documentary — each series tells a different story.</p>
+  </div>
+
+  <!--
+  ═══════════════════════════════════════════════
+  CATEGORIAS — como adicionar imagem de fundo:
+    data-src="cover-landscape.jpg"
+    Muda o nome para o teu ficheiro de capa.
+  ═══════════════════════════════════════════════
+  -->
+  <div class="cat-grid">
+
+    <a class="cat-card" href="#gallery" data-src="cat-landscape.jpg" aria-label="Landscape photography">
+      <div class="cat-ph">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>cover-landscape.jpg</span>
+      </div>
+      <div class="cat-info">
+        <span class="cat-name">Landscape</span>
+        <span class="cat-count">10 photos</span>
+      </div>
+      <div class="cat-arrow">↗</div>
+    </a>
+
+    <a class="cat-card" href="#gallery" data-src="cover-portrait.jpg" aria-label="Portrait photography">
+      <div class="cat-ph">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>cover-portrait.jpg</span>
+      </div>
+      <div class="cat-info">
+        <span class="cat-name">Portrait</span>
+        <span class="cat-count">8 photos</span>
+      </div>
+      <div class="cat-arrow">↗</div>
+    </a>
+
+    <a class="cat-card" href="#gallery" data-src="cat-street.jpg" aria-label="Street photography">
+      <div class="cat-ph">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>cover-street.jpg</span>
+      </div>
+      <div class="cat-info">
+        <span class="cat-name">Street</span>
+        <span class="cat-count">12 photos</span>
+      </div>
+      <div class="cat-arrow">↗</div>
+    </a>
+
+    <a class="cat-card" href="#gallery" data-src="cover-nature.jpg" aria-label="Nature photography">
+      <div class="cat-ph">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>cover-nature.jpg</span>
+      </div>
+      <div class="cat-info">
+        <span class="cat-name">Nature</span>
+        <span class="cat-count">9 photos</span>
+      </div>
+      <div class="cat-arrow">↗</div>
+    </a>
+
+    <a class="cat-card" href="#gallery" data-src="cover-architecture.jpg" aria-label="Architecture photography">
+      <div class="cat-ph">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>cover-architecture.jpg</span>
+      </div>
+      <div class="cat-info">
+        <span class="cat-name">Architecture</span>
+        <span class="cat-count">7 photos</span>
+      </div>
+      <div class="cat-arrow">↗</div>
+    </a>
+
+    <a class="cat-card" href="#gallery" data-src="cat-documentary.jpg" aria-label="Automotive photography">
+      <div class="cat-ph">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>cat-documentary.jpg</span>
+      </div>
+      <div class="cat-info">
+        <span class="cat-name">Automotive</span>
+        <span class="cat-count">6 photos</span>
+      </div>
+      <div class="cat-arrow">↗</div>
+    </a>
+
+  </div>
+</section>
+
+<hr class="full-divider"/>
+
+<!-- ══ PHOTO GALLERY ══════════════════════════ -->
+<section id="gallery">
+  <div class="s">
+    <div class="s-label">Gallery</div>
+    <h2 class="s-title reveal">Selected work</h2>
+    <p class="s-sub reveal">A curated selection across all categories. Click any image to view full size.</p>
+
+    <div class="masonry" role="list">
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-01.jpg"
+        data-caption="Vilnius at Dusk"
+        data-tag="Landscape"
+        data-date="January 2025"
+        data-location="Gediminas Hill, Vilnius, Lithuania"
+        data-story="Standing on Gediminas Hill as the last light faded behind the frozen city. The river was locked in ice, the rooftops dusted with snow. Vilnius in winter has a stillness that feels borrowed from another century."
+        style="--h:360px"><div class="ph-box" style="height:360px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-01.jpg</span></div><div class="pov"><div class="pcap">Vilnius at Dusk</div><div class="ptag">Landscape</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-02.jpg"
+        data-caption="Stockholm Rush"
+        data-tag="Street"
+        data-date="January 2025"
+        data-location="Stockholm, Sweden"
+        data-story="Looking down at the intersection from a bridge — the classic Stockholm mix of old brick and glass towers, trams and cyclists all moving at the same rhythm. A city that works."
+        style="--h:340px"><div class="ph-box" style="height:340px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-02.jpg</span></div><div class="pov"><div class="pcap">Stockholm Rush</div><div class="ptag">Street</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-03.jpg"
+        data-caption="Old Riga"
+        data-tag="Architecture"
+        data-date="February 2026"
+        data-location="Old Town, Riga, Latvia"
+        data-story="A narrow cobblestone alley in Riga's old town, the Latvian flag hanging between the walls and St Peter's Church spire rising behind. The city was quiet that morning — most tourists still asleep."
+        style="--h:420px"><div class="ph-box" style="height:420px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-03.jpg</span></div><div class="pov"><div class="pcap">Old Riga</div><div class="ptag">Architecture</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-04.jpg"
+        data-caption="St Peter's Spire"
+        data-tag="Architecture"
+        data-date="March 2026"
+        data-location="Riga, Latvia"
+        data-story="St Peter's Church framed perfectly between the neoclassical facades of Riga's city centre. The sky was threatening rain all morning — it never came, and the grey light made everything look like a film still."
+        style="--h:300px"><div class="ph-box" style="height:300px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-04.jpg</span></div><div class="pov"><div class="pcap">St Peter's Spire</div><div class="ptag">Architecture</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-05.jpg"
+        data-caption="Between Buildings"
+        data-tag="Architecture"
+        data-date="March 2026"
+        data-location="Riga, Latvia"
+        data-story="A slightly different angle of the same street, a few minutes later. The light had shifted just enough to change the mood entirely. The best shots often come from staying in one place a little longer than feels comfortable."
+        style="--h:340px"><div class="ph-box" style="height:340px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-05.jpg</span></div><div class="pov"><div class="pcap">Between Buildings</div><div class="ptag">Architecture</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-06.jpg"
+        data-caption="Riga Golden Hour"
+        data-tag="Landscape"
+        data-date="April 2026"
+        data-location="Riga, Latvia"
+        data-story="The sun setting directly behind St Peter's Church, the Daugava river glowing orange in the distance. Shot from a rooftop on the last evening of the trip — one of those moments that makes you glad you always carry a camera."
+        style="--h:270px"><div class="ph-box" style="height:270px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-06.jpg</span></div><div class="pov"><div class="pcap">Riga Golden Hour</div><div class="ptag">Landscape</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-07.jpg"
+        data-caption="Blue Hour — Riga"
+        data-tag="Landscape"
+        data-date="April 2026"
+        data-location="Riga, Latvia"
+        data-story="Twenty minutes after the previous shot, same rooftop. The sun had gone below the horizon and the sky turned this deep gradient — orange fading into blue. The city lights began to come on one by one."
+        style="--h:270px"><div class="ph-box" style="height:270px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-07.jpg</span></div><div class="pov"><div class="pcap">Blue Hour — Riga</div><div class="ptag">Landscape</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-08.jpg"
+        data-caption="The Delivery"
+        data-tag="Street"
+        data-date="April 2026"
+        data-location="Gamla Stan, Stockholm, Sweden"
+        data-story="A delivery cyclist threading through one of Gamla Stan's impossibly narrow lanes at night. Black and white felt right — the geometry of the alley, the light from the lanterns, the figure disappearing into the frame."
+        style="--h:400px"><div class="ph-box" style="height:400px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-08.jpg</span></div><div class="pov"><div class="pcap">The Delivery</div><div class="ptag">Street</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-09.jpg"
+        data-caption="Unimpressed"
+        data-tag="Portrait"
+        data-date="April 2026"
+        data-location="Beja, Portugal"
+        data-story="Shot in near darkness with just a single light source to the side. Cats are surprisingly good subjects — they hold a gaze longer than most people will. This one was clearly not impressed with the camera."
+        style="--h:360px"><div class="ph-box" style="height:360px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-09.jpg</span></div><div class="pov"><div class="pcap">Unimpressed</div><div class="ptag">Portrait</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-11.jpg"
+        data-caption="M Series — Tyre Detail"
+        data-tag="Automotive"
+        data-date="August 2024"
+        data-location="Alentejo, Portugal"
+        data-story="Low angle, golden hour. The tyre sidewall fills the frame and the Alentejo countryside blurs into the background. I spent an afternoon doing a full automotive shoot — these detail shots ended up being my favourites."
+        style="--h:300px"><div class="ph-box" style="height:300px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-11.jpg</span></div><div class="pov"><div class="pcap">M Series — Tyre Detail</div><div class="ptag">Automotive</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-12.jpg"
+        data-caption="M Brake Caliper"
+        data-tag="Automotive"
+        data-date="August 2024"
+        data-location="Alentejo, Portugal"
+        data-story="The blue M Sport brake caliper through the spokes — one of those details that only makes sense up close. Shot from ground level with the wheel filling the entire frame."
+        style="--h:380px"><div class="ph-box" style="height:380px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-12.jpg</span></div><div class="pov"><div class="pcap">M Brake Caliper</div><div class="ptag">Automotive</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-13.jpg"
+        data-caption="Behind the Wheel"
+        data-tag="Automotive"
+        data-date="August 2024"
+        data-location="Alentejo, Portugal"
+        data-story="Shooting into the cockpit from outside the open door — the M steering wheel framed against the blue Alentejo sky. Simple composition, clean light."
+        style="--h:330px"><div class="ph-box" style="height:330px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-13.jpg</span></div><div class="pov"><div class="pcap">Behind the Wheel</div><div class="ptag">Automotive</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-14.jpg"
+        data-caption="Cockpit"
+        data-tag="Automotive"
+        data-date="August 2024"
+        data-location="Alentejo, Portugal"
+        data-story="Full interior shot from the passenger side — the iDrive screen, the gear selector, the analogue dials. Everything in this car has a considered geometry."
+        style="--h:280px"><div class="ph-box" style="height:280px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-14.jpg</span></div><div class="pov"><div class="pcap">Cockpit</div><div class="ptag">Automotive</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-15.jpg"
+        data-caption="M Door Sill"
+        data-tag="Automotive"
+        data-date="August 2024"
+        data-location="Alentejo, Portugal"
+        data-story="The M tricolour stripe on the door sill plate — blue, purple, red. Photographed in the early morning before the shoot, while everything was still quiet."
+        style="--h:360px"><div class="ph-box" style="height:360px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-15.jpg</span></div><div class="pov"><div class="pcap">M Door Sill</div><div class="ptag">Automotive</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-17.jpg"
+        data-caption="The Fisherman"
+        data-tag="Documentary"
+        data-date="August 2023"
+        data-location="Costa da Caparica, Portugal"
+        data-story="A fisherman walking along the shoreline at sunset, rod in hand, sun directly behind him. The silhouette was perfect — I barely had time to frame it before he moved out of the light."
+        style="--h:420px"><div class="ph-box" style="height:420px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-17.jpg</span></div><div class="pov"><div class="pcap">The Fisherman</div><div class="ptag">Documentary</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-10.jpg"
+        data-caption="Macro World"
+        data-tag="Nature"
+        data-date="April 2026"
+        data-location="Beja, Portugal"
+        data-story="A jumping spider on a fence rail at golden hour. At this scale everything becomes abstract — the bokeh turns the background into a wash of yellow and green and the spider becomes the entire world."
+        style="--h:260px"><div class="ph-box" style="height:260px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-10.jpg</span></div><div class="pov"><div class="pcap">Macro World</div><div class="ptag">Nature</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-19.jpg"
+        data-caption="The Rod & the Sun"
+        data-tag="Documentary"
+        data-date="August 2023"
+        data-location="Costa da Caparica, Portugal"
+        data-story="Another frame from the same evening — this time with the fishing rod cutting diagonally across the foreground, the lighthouse silhouetted on the headland. Two rods, one fisherman, the entire Atlantic behind him."
+        style="--h:380px"><div class="ph-box" style="height:380px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-19.jpg</span></div><div class="pov"><div class="pcap">The Rod &amp; the Sun</div><div class="ptag">Documentary</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-20.jpg"
+        data-caption="Frozen Vilnius"
+        data-tag="Landscape"
+        data-date="March 2026"
+        data-location="Gediminas Hill, Vilnius, Lithuania"
+        data-story="The frozen Neris river curving through the city below, the cathedral dome in the distance, steam rising from a power plant catching the last orange light. Vilnius in March still deep in winter."
+        style="--h:310px"><div class="ph-box" style="height:310px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-20.jpg</span></div><div class="pov"><div class="pcap">Frozen Vilnius</div><div class="ptag">Landscape</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-21.jpg"
+        data-caption="Vilnius Winter Sunset"
+        data-tag="Landscape"
+        data-date="February 2026"
+        data-location="Vilnius, Lithuania"
+        data-story="Orange horizon over a snow-blanketed Vilnius — the road snaking through the valley, bare trees casting long shadows on the white. Taken from a bridge in sub-zero temperatures, hands numb after two minutes."
+        style="--h:270px"><div class="ph-box" style="height:270px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-21.jpg</span></div><div class="pov"><div class="pcap">Vilnius Winter Sunset</div><div class="ptag">Landscape</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-22.jpg"
+        data-caption="Street Mural"
+        data-tag="Street"
+        data-date="March 2026"
+        data-location="Vilnius, Lithuania"
+        data-story="A giant mural of a white-haired man covers the entire end wall of a building — the traffic light in the foreground frames it perfectly. Street art at this scale stops you mid-step."
+        style="--h:360px"><div class="ph-box" style="height:360px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-22.jpg</span></div><div class="pov"><div class="pcap">Street Mural</div><div class="ptag">Street</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-23.jpg"
+        data-caption="Riddarholmen"
+        data-tag="Architecture"
+        data-date="April 2024"
+        data-location="Gamla Stan, Stockholm, Sweden"
+        data-story="Riddarholmskyrkan's distinctive iron spire rising above the red buildings of Gamla Stan. Construction barriers in the foreground, blue sky behind — the old city always in some state of becoming."
+        style="--h:400px"><div class="ph-box" style="height:400px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-23.jpg</span></div><div class="pov"><div class="pcap">Riddarholmen</div><div class="ptag">Architecture</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-24.jpg"
+        data-caption="Jakob's Church"
+        data-tag="Architecture"
+        data-date="April 2024"
+        data-location="Stockholm, Sweden"
+        data-story="The green copper dome and baroque tower of St Jacob's Church against a clear blue sky. Shot from street level looking directly up — the geometry of the lantern and clock faces drawing the eye upward."
+        style="--h:330px"><div class="ph-box" style="height:330px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-24.jpg</span></div><div class="pov"><div class="pcap">Jakob's Church</div><div class="ptag">Architecture</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-25.jpg"
+        data-caption="Through to the Sea"
+        data-tag="Street"
+        data-date="May 2024"
+        data-location="Biarritz, France"
+        data-story="A narrow passage between the stone buildings of Biarritz opens onto the beach — the rock arch and the Atlantic framed perfectly at the end. Someone walking alone towards the water. I stood at the top of the stairs and waited."
+        style="--h:420px"><div class="ph-box" style="height:420px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-25.jpg</span></div><div class="pov"><div class="pcap">Through to the Sea</div><div class="ptag">Street</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-26.jpg"
+        data-caption="Biarritz at Golden Hour"
+        data-tag="Landscape"
+        data-date="May 2024"
+        data-location="Biarritz, France"
+        data-story="The Grande Plage stretching the full length of the bay, the lighthouse on the cliff to the left, the casino on the right. That perfect Atlantic light in late afternoon when everything goes warm and the surfers don't want to leave."
+        style="--h:270px"><div class="ph-box" style="height:270px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-26.jpg</span></div><div class="pov"><div class="pcap">Biarritz at Golden Hour</div><div class="ptag">Landscape</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-27.jpg"
+        data-caption="Sunset Crowd"
+        data-tag="Documentary"
+        data-date="May 2024"
+        data-location="Biarritz, France"
+        data-story="Everyone facing the same direction — towards the sun going down over the Atlantic. Silhouettes on the rocks, the sky behind them on fire. Some moments gather people without anyone planning it."
+        style="--h:350px"><div class="ph-box" style="height:350px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-27.jpg</span></div><div class="pov"><div class="pcap">Sunset Crowd</div><div class="ptag">Documentary</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-28.jpg"
+        data-caption="Tour Eiffel"
+        data-tag="Architecture"
+        data-date="May 2024"
+        data-location="Paris, France"
+        data-story="Shot from directly below, the tower filling the frame completely, tree branches in the corners, clouds moving fast behind it. Paris is full of clichés — sometimes you just have to lean into them."
+        style="--h:400px"><div class="ph-box" style="height:400px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-28.jpg</span></div><div class="pov"><div class="pcap">Tour Eiffel</div><div class="ptag">Architecture</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-29.jpg"
+        data-caption="Costa Vicentina"
+        data-tag="Landscape"
+        data-date="February 2026"
+        data-location="Costa Vicentina, Alentejo, Portugal"
+        data-story="The cliffs of the Costa Vicentina from above — the Atlantic stretching to the horizon, the rocks below still and dark. One of the wildest coastlines in Europe and just a few hours from Beja."
+        style="--h:290px"><div class="ph-box" style="height:290px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-29.jpg</span></div><div class="pov"><div class="pcap">Costa Vicentina</div><div class="ptag">Landscape</div></div></div>
+
+      <div class="photo reveal" role="listitem"
+        data-src="photo-30.jpg"
+        data-caption="Into the Gorge"
+        data-tag="Landscape"
+        data-date="April 2026"
+        data-location="Costa Vicentina, Portugal"
+        data-story="Looking straight down into the gorge between the cliffs — the turquoise water crashing against the dark rock far below, clouds building overhead. The kind of view that makes you step back from the edge."
+        style="--h:380px"><div class="ph-box" style="height:380px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>photo-30.jpg</span></div><div class="pov"><div class="pcap">Into the Gorge</div><div class="ptag">Landscape</div></div></div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider"/>
+
+<!-- ══ FILM / VIDEO ══════════════════════════ -->
+<section id="film">
+  <div class="s">
+    <div class="s-label">Film</div>
+    <h2 class="s-title reveal">Video work</h2>
+    <p class="s-sub reveal">Short films, event coverage, and motion storytelling across Portugal.</p>
+
+    <div class="video-grid">
+
+      <!-- VÍDEO 1 -->
+      <!-- Para YouTube: remove os <!-- --> e muda ID-DO-VIDEO -->
+      <div class="vcard reveal">
+        <div class="vratio">
+          <!-- <iframe src="https://www.youtube.com/embed/ID-DO-VIDEO" allowfullscreen title="Video 1"></iframe> -->
+          <div class="vph">
+            <div class="vplay"><svg width="16" height="16" viewBox="0 0 24 24" fill="#e8d5a3"><path d="M8 5v14l11-7z"/></svg></div>
+            <span>Adiciona o embed do YouTube</span>
+          </div>
+        </div>
+        <div class="vmeta">
+          <!-- Muda a categoria e o título -->
+          <div class="vcat">Short Film</div>
+          <div class="vtitle">Título do Vídeo 1</div>
+        </div>
+      </div>
+
+      <!-- VÍDEO 2 -->
+      <div class="vcard reveal">
+        <div class="vratio">
+          <!-- <iframe src="https://www.youtube.com/embed/ID-DO-VIDEO-2" allowfullscreen title="Video 2"></iframe> -->
+          <div class="vph">
+            <div class="vplay"><svg width="16" height="16" viewBox="0 0 24 24" fill="#e8d5a3"><path d="M8 5v14l11-7z"/></svg></div>
+            <span>Adiciona o embed do YouTube</span>
+          </div>
+        </div>
+        <div class="vmeta">
+          <div class="vcat">Event Coverage</div>
+          <div class="vtitle">Título do Vídeo 2</div>
+        </div>
+      </div>
+
+      <!-- VÍDEO 3 -->
+      <div class="vcard reveal">
+        <div class="vratio">
+          <!-- <iframe src="https://www.youtube.com/embed/ID-DO-VIDEO-3" allowfullscreen title="Video 3"></iframe> -->
+          <div class="vph">
+            <div class="vplay"><svg width="16" height="16" viewBox="0 0 24 24" fill="#e8d5a3"><path d="M8 5v14l11-7z"/></svg></div>
+            <span>Adiciona o embed do YouTube</span>
+          </div>
+        </div>
+        <div class="vmeta">
+          <div class="vcat">Documentary</div>
+          <div class="vtitle">Título do Vídeo 3</div>
+        </div>
+      </div>
+
+      <!-- VÍDEO 4 -->
+      <div class="vcard reveal">
+        <div class="vratio">
+          <!-- <iframe src="https://www.youtube.com/embed/ID-DO-VIDEO-4" allowfullscreen title="Video 4"></iframe> -->
+          <div class="vph">
+            <div class="vplay"><svg width="16" height="16" viewBox="0 0 24 24" fill="#e8d5a3"><path d="M8 5v14l11-7z"/></svg></div>
+            <span>Adiciona o embed do YouTube</span>
+          </div>
+        </div>
+        <div class="vmeta">
+          <div class="vcat">Music Video</div>
+          <div class="vtitle">Título do Vídeo 4</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider"/>
+
+<!-- ══ ABOUT ═════════════════════════════════ -->
+<section id="about">
+  <div class="s">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <!--
+          Foto tua — retrato ou foto de lifestyle
+          Substitui o div.ph-box por:
+          <img src="retrato.jpg" alt="Lourenço Ferreira" loading="lazy">
+        -->
+        <div class="ph-box" style="min-height:500px">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>retrato.jpg</span>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="s-label">About</div>
+        <h2 class="s-title">Behind the lens</h2>
+        <!-- Edita este texto com a tua própria história -->
+        <div class="about-body">
+          <p>I'm <em>Lourenço Ferreira</em>, a photographer and filmmaker based in Beja, Portugal. Born in Setúbal, I grew up between the coast and the silence of the Alentejo plains — two landscapes that still define my work.</p>
+          <p>I photograph moments that would otherwise go unnoticed. The quality of afternoon light, an unguarded expression, the geometry hidden in everyday places.</p>
+          <p>Alongside photography, I study Computer Engineering at IPBeja — I believe technology and visual storytelling are two ways of solving the same problem: how do we make sense of the world around us?</p>
+        </div>
+        <a class="about-link" href="#booking">Book a session →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider"/>
+
+<!-- ══ SERVICES / BOOKING ═════════════════════ -->
+<section id="services">
+  <div class="s">
+    <div class="s-label">Services</div>
+    <h2 class="s-title reveal">What I offer</h2>
+    <p class="s-sub reveal">Available for sessions, events, and collaborative projects across Portugal.</p>
+  </div>
+
+  <div class="book-grid">
+    <div class="book-card reveal">
+      <div class="book-icon">📷</div>
+      <div class="book-name">Portrait Session</div>
+      <p class="book-desc">Individual or group portraits in natural light or studio. Edited gallery delivered within 7 days.</p>
+      <span class="book-price">From €80 / session</span>
+      <a class="book-btn" href="#booking">Book now</a>
+    </div>
+    <div class="book-card reveal">
+      <div class="book-icon">🎬</div>
+      <div class="book-name">Event Coverage</div>
+      <p class="book-desc">Full photo and video coverage for events, concerts and celebrations. Half or full-day packages.</p>
+      <span class="book-price">From €150 / day</span>
+      <a class="book-btn" href="#booking">Book now</a>
+    </div>
+    <div class="book-card reveal">
+      <div class="book-icon">🌄</div>
+      <div class="book-name">Landscape & Travel</div>
+      <p class="book-desc">Commissioned landscape work for editorial, tourism or personal projects. Prints available on request.</p>
+      <span class="book-price">By arrangement</span>
+      <a class="book-btn" href="#booking">Get in touch</a>
+    </div>
+    <div class="book-card reveal">
+      <div class="book-icon">🎥</div>
+      <div class="book-name">Short Film</div>
+      <p class="book-desc">Concept, production and edit of short documentary or narrative films. Collaborative process from start to finish.</p>
+      <span class="book-price">From €200 / project</span>
+      <a class="book-btn" href="#booking">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider"/>
+
+<!-- ══ BOOKING FORM ═══════════════════════════ -->
+<section id="booking" style="padding:0;">
+  <div class="booking-wrap">
+    <div class="book-info">
+      <div class="s-label">Booking</div>
+      <h2 class="s-title" style="font-size:clamp(2rem,4vw,3.5rem);margin-bottom:1.2rem;">Let's work<br>together</h2>
+      <p style="color:var(--muted);font-size:.88rem;line-height:1.9;margin-bottom:2.5rem;">Tell me about your project — what you have in mind, your timeline, and any references. I'll get back to you within 48 hours.</p>
+      <div class="info-detail"><span class="info-label">Email</span><a href="mailto:22887@stu.ipbeja.pt">22887@stu.ipbeja.pt</a></div>
+      <div class="info-detail"><span class="info-label">Phone</span><a href="tel:+351927786845">+351 927 786 845</a></div>
+      <div class="info-detail"><span class="info-label">Based</span><span>Beja, Portugal</span></div>
+      <div class="info-detail"><span class="info-label">Travel</span><span>Available nationwide</span></div>
+      <div class="social-row">
+        <!-- Substitui os href pelos links reais dos teus perfis -->
+        <a class="soc" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a class="soc" href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+        <a class="soc" href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="soc" href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="book-form-wrap">
+      <form class="form" id="form" novalidate aria-label="Booking form">
+        <div class="frow">
+          <div class="fg"><label for="name">Name</label><input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required/></div>
+          <div class="fg"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required/></div>
+        </div>
+        <div class="fg">
+          <label for="service">Service</label>
+          <select id="service" name="service">
+            <option value="">Select a service...</option>
+            <option>Portrait Session</option>
+            <option>Event Coverage</option>
+            <option>Landscape / Travel</option>
+            <option>Short Film</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg"><label for="date">Preferred date</label><input type="date" id="date" name="date"/></div>
+        <div class="fg"><label for="msg">Tell me about your project</label><textarea id="msg" name="msg" placeholder="Location, mood, references, anything that helps..." required></textarea></div>
+        <button class="fsub" type="submit">Send booking request</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider"/>
+
+<!-- ══ FAQ ════════════════════════════════════ -->
+<section id="faq">
+  <div class="s">
+    <div class="s-label">FAQ</div>
+    <h2 class="s-title reveal">Common questions</h2>
+    <div class="faq-wrap reveal" role="list">
+
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" tabindex="0" role="button" aria-expanded="false">How long until I receive the final photos? <span class="faq-ic">+</span></div>
+        <div class="faq-a">For portrait sessions, a curated edited gallery within 7 working days. Event coverage takes 10–14 days. Rush delivery available on request.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" tabindex="0" role="button" aria-expanded="false">Do you travel outside Beja? <span class="faq-ic">+</span></div>
+        <div class="faq-a">Yes — available anywhere in Portugal and internationally for the right projects. Travel costs are included in quotes for locations outside Beja.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" tabindex="0" role="button" aria-expanded="false">Can I purchase prints? <span class="faq-ic">+</span></div>
+        <div class="faq-a">Selected images are available as fine art prints in multiple sizes. Mention it in your booking request and I'll send options and pricing.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" tabindex="0" role="button" aria-expanded="false">What equipment do you use? <span class="faq-ic">+</span></div>
+        <div class="faq-a">I shoot on a DSLR/mirrorless system. For video I use gimbal-stabilised setups and external audio. Equipment details available on request.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" tabindex="0" role="button" aria-expanded="false">How do I confirm a booking? <span class="faq-ic">+</span></div>
+        <div class="faq-a">Fill in the booking form above. I'll reply within 48 hours with availability, a quote, and next steps. A 25% deposit confirms the date.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider"/>
+
+<!-- ══ HTML SITEMAP ═══════════════════════════ -->
+<section id="sitemap" style="background:var(--bg2);">
+  <div class="s" style="padding:3rem 3rem;">
+    <div class="sitemap-grid" role="navigation" aria-label="Site map">
+      <div class="sm-col"><h4>Navigate</h4><ul><li><a href="#hero">Home</a></li><li><a href="#photography">Photography</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#film">Film</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#booking">Booking</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div class="sm-col"><h4>Categories</h4><ul><li><a href="#photography">Landscape</a></li><li><a href="#photography">Portrait</a></li><li><a href="#photography">Street</a></li><li><a href="#photography">Nature</a></li><li><a href="#photography">Architecture</a></li><li><a href="#photography">Documentary</a></li><li><a href="#film">Short Film</a></li><li><a href="#film">Event Film</a></li><li><a href="#film">Documentary Film</a></li><li><a href="#film">Music Video</a></li></ul></div>
+      <div class="sm-col"><h4>Tags</h4><ul><li><a href="#photography">Landscape</a></li><li><a href="#photography">Portrait</a></li><li><a href="#photography">Street</a></li><li><a href="#photography">Nature</a></li><li><a href="#photography">Architecture</a></li><li><a href="#photography">Night</a></li><li><a href="#photography">Documentary</a></li><li><a href="#photography">Abstract</a></li><li><a href="#film">Short Film</a></li><li><a href="#film">Event</a></li></ul></div>
+      <div class="sm-col"><h4>Services</h4><ul><li><a href="#services">Portrait Session</a></li><li><a href="#services">Event Coverage</a></li><li><a href="#services">Landscape Work</a></li><li><a href="#services">Short Film</a></li><li><a href="#services">Fine Art Prints</a></li></ul></div>
+      <div class="sm-col"><h4>Contact</h4><ul><li><a href="mailto:22887@stu.ipbeja.pt">Email</a></li><li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></li><li><a href="sitemap.xml">XML Sitemap</a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══ FOOTER ════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="foot-logo">LF</div>
+  <p>© 2025 Lourenço Ferreira · Photography &amp; Film · Beja, Portugal</p>
+  <p style="color:#3a3835;font-size:.7rem;">Google Analytics · XML Sitemap · SSL · robots.txt</p>
+</footer>
+
+<!-- ══ PHOTO PANEL ════════════════════════════ -->
+<div id="panel" role="dialog" aria-modal="true" aria-label="Photo story">
+  <div class="panel-inner">
+    <div class="panel-img-wrap">
+      <img id="panel-img" src="" alt=""/>
+      <div class="panel-nav">
+        <div class="panel-arrow" id="panel-prev" aria-label="Previous photo">&#8592;</div>
+        <div class="panel-arrow" id="panel-next" aria-label="Next photo">&#8594;</div>
+      </div>
+    </div>
+    <div class="panel-info">
+      <div class="panel-header">
+        <button id="panel-close" aria-label="Close">✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="panel-title" id="panel-title"></div>
+        <div class="panel-date" id="panel-date"></div>
+        <div class="panel-story" id="panel-story"></div>
+        <div class="panel-tags" id="panel-tags"></div>
+        <div class="panel-meta" id="panel-meta"></div>
+      </div>
+      <div class="panel-counter" id="panel-counter"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Nav stick */
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>80),{passive:true});
+
+  /* Reveal on scroll */
+  const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+  /* Load category cover images */
+  document.querySelectorAll('.cat-card[data-src]').forEach(card=>{
+    const src=card.getAttribute('data-src');
+    if(!src)return;
+    const img=document.createElement('img');
+    img.src=src;
+    img.alt=card.querySelector('.cat-name')?.textContent||'';
+    img.style.cssText='width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.25,.46,.45,.94);filter:brightness(.55);';
+    const ph=card.querySelector('.cat-ph');
+    if(ph)ph.replaceWith(img);
+  });
+
+  /* Load gallery photos — replace placeholder immediately, no wait */
+  document.querySelectorAll('.photo[data-src]').forEach(slot=>{
+    const src=slot.getAttribute('data-src');
+    if(!src)return;
+    const img=document.createElement('img');
+    img.src=src;
+    img.alt=slot.getAttribute('data-caption')||'';
+    img.loading='lazy';
+    img.decoding='async';
+    const ph=slot.querySelector('.ph-box');
+    if(ph)ph.replaceWith(img);
+  });
+
+  /* Instagram-style Photo Panel */
+  const photos=[...document.querySelectorAll('.photo[data-src]')];
+  const panel=document.getElementById('panel');
+  const pImg=document.getElementById('panel-img');
+  const pTitle=document.getElementById('panel-title');
+  const pDate=document.getElementById('panel-date');
+  const pStory=document.getElementById('panel-story');
+  const pTags=document.getElementById('panel-tags');
+  const pMeta=document.getElementById('panel-meta');
+  const pCounter=document.getElementById('panel-counter');
+  let current=0;
+
+  function openPanel(idx){
+    current=idx;
+    const p=photos[idx];
+    const src=p.getAttribute('data-src');
+    if(!src)return;
+    pImg.src=src;
+    pImg.alt=p.getAttribute('data-caption')||'';
+    pTitle.textContent=p.getAttribute('data-caption')||'';
+    pDate.textContent=p.getAttribute('data-date')||'';
+    pStory.textContent=p.getAttribute('data-story')||'';
+    pCounter.textContent=(idx+1)+' / '+photos.length;
+    pTags.innerHTML='';
+    pMeta.innerHTML='';
+    panel.classList.add('on');
+    document.body.style.overflow='hidden';
+  }
+
+  function closePanel(){
+    panel.classList.remove('on');
+    document.body.style.overflow='';
+    pImg.src='';
+  }
+
+  photos.forEach((p,i)=>p.addEventListener('click',()=>openPanel(i)));
+  document.getElementById('panel-close').addEventListener('click',closePanel);
+  panel.addEventListener('click',e=>{ if(e.target===panel)closePanel(); });
+  document.getElementById('panel-prev').addEventListener('click',()=>openPanel((current-1+photos.length)%photos.length));
+  document.getElementById('panel-next').addEventListener('click',()=>openPanel((current+1)%photos.length));
+  document.addEventListener('keydown',e=>{
+    if(!panel.classList.contains('on'))return;
+    if(e.key==='Escape')closePanel();
+    if(e.key==='ArrowLeft')openPanel((current-1+photos.length)%photos.length);
+    if(e.key==='ArrowRight')openPanel((current+1)%photos.length);
+  });
+
+  /* FAQ */
+  document.querySelectorAll('.faq-q').forEach(q=>{
+    const toggle=()=>{
+      const item=q.closest('.faq-item');
+      const open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!open)item.classList.add('open');
+      q.setAttribute('aria-expanded',!open);
+    };
+    q.addEventListener('click',toggle);
+    q.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();} });
+  });
+
+  /* Booking form */
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    const btn=this.querySelector('.fsub');
+    btn.textContent='Request sent — I\'ll be in touch soon.';
+    btn.style.background='var(--accent)';btn.disabled=true;
+    setTimeout(()=>{ btn.textContent='Send booking request';btn.style.background='';btn.disabled=false;this.reset(); },5000);
+  });
+</script>
+
+</body>
+</html>
